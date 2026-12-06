@@ -53,7 +53,6 @@ function Nav() {
 }
 
 function Hero() {
-  const [first, ...rest] = siteConfig.name.split(" ");
   return (
     <section className="hero" aria-labelledby="name">
       <div className="scene" aria-hidden="true">
@@ -63,9 +62,7 @@ function Hero() {
       </div>
       <div className="container">
         <div className="copy-hero">
-          <h1 id="name">
-            {first} <span className="ti">{rest.join(" ")}</span>
-          </h1>
+          <h1 id="name">{siteConfig.name}</h1>
           <p className="role">{siteConfig.role}</p>
           <p className="about">{aboutContent.intro}</p>
           <div className="status">

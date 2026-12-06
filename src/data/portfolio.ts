@@ -2,6 +2,7 @@
 
 export const siteConfig = {
   name: "Bryan Wei",
+  url: "https://bryanwei.com",
   role: "CS @ UWaterloo & Software Developer",
   email: "l76wei@uwaterloo.ca",
   github: "https://github.com/bryanlaiwei",

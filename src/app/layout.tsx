@@ -1,14 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter, Inter_Tight } from "next/font/google";
+import { siteConfig } from "@/data/portfolio";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter", display: "swap" });
 const interTight = Inter_Tight({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-inter-tight", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-geist-mono", display: "swap" });
 
+// The link preview (LinkedIn, iMessage, Slack, X) reads openGraph/twitter. Its image is drawn by
+// src/app/opengraph-image.tsx, which Next.js picks up by file name; metadataBase turns that path into the full https
+// address crawlers need.
 export const metadata: Metadata = {
-  title: "Bryan Wei | Portfolio",
+  metadataBase: new URL(siteConfig.url),
+  title: siteConfig.name,
   description: "Bryan Wei - University of Waterloo Computer Science student and software developer.",
+  openGraph: { title: siteConfig.name, url: "/", siteName: siteConfig.name, type: "website" },
+  twitter: { card: "summary_large_image", title: siteConfig.name },
 };
 
 export const viewport: Viewport = {
