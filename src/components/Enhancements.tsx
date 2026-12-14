@@ -33,7 +33,9 @@ export default function Enhancements() {
     // ----- motion: pieces rise in as they scroll into view; the hero drifts away as the page scrolls -----
     root.dataset.enhanced = "";
     const landTimers = new Map<HTMLElement, number>();
-    // a piece marked data-reveal-with="<selector>" is not watched itself: it rises and resets with the piece it names
+    // a piece marked data-reveal-with="<selector>" rises together with the piece it names. It is also watched itself, so
+    // it rises on its own when it comes into view first (a jump straight to the page end) and drops back only once it
+    // has left the screen itself: on a short screen the piece it follows can scroll away while it is still in view.
     const followers = $$("[data-reveal-with]");
     const followersOf = (el: HTMLElement) => followers.filter((f) => el.matches(f.dataset.revealWith ?? ""));
     // once landed, the reveal rules let go so the element's own hover transitions apply again
@@ -48,7 +50,9 @@ export default function Enhancements() {
           el.style.removeProperty("--rd");
         }, delay + 1200),
       );
-      followersOf(el).forEach((f) => land(f, delay + 120));
+      followersOf(el)
+        .filter((f) => !f.classList.contains("in"))
+        .forEach((f) => land(f, delay + 120));
     };
     // off the screen entirely, a piece drops back to its hidden start so it rises again next time
     const reset = (el: HTMLElement) => {
@@ -56,7 +60,6 @@ export default function Enhancements() {
       landTimers.delete(el);
       el.classList.remove("in", "landed");
       el.style.removeProperty("--rd");
-      followersOf(el).forEach(reset);
     };
     // pieces already on screen when the page opens wait a beat, so the rise is seen rather than over before the eye gets there
     const opened = performance.now();
@@ -79,7 +82,7 @@ export default function Enhancements() {
     // the last lines of the page can never get that far up the screen: at the very bottom, show whatever is in view
     const revealAtEnd = () => {
       if (innerHeight + scrollY < root.scrollHeight - 4) return;
-      $$("[data-reveal]:not(.in):not([data-reveal-with])")
+      $$("[data-reveal]:not(.in)")
         .filter((el) => el.getBoundingClientRect().top < innerHeight)
         .forEach((el, i) => land(el, i * 60));
     };
@@ -89,7 +92,6 @@ export default function Enhancements() {
         el.classList.add("in", "landed");
         return;
       }
-      if (el.dataset.revealWith) return;
       reveal.observe(el);
       gone.observe(el);
     });
@@ -162,9 +164,12 @@ export default function Enhancements() {
     $$("[data-detail]").forEach((btn) =>
       btn.addEventListener(
         "click",
-        () => {
+        (ev) => {
           const d = document.getElementById(btn.dataset.detail ?? "") as HTMLDialogElement | null;
           if (d?.showModal) d.showModal();
+          // showModal focuses the close button, and Safari then draws its keyboard focus ring after a tap. Opened by a
+          // tap or a click (detail > 0), the panel takes focus instead; opened from the keyboard, focus stays on close.
+          if (d && (ev as MouseEvent).detail > 0) $(".detail-panel", d)?.focus({ preventScroll: true });
           const body = d && $(".detail-body", d);
           if (body) {
             body.scrollTop = 0;

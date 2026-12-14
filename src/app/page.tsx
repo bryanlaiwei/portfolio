@@ -82,7 +82,7 @@ function Hero() {
               className="chip glass chip-email"
               type="button"
               data-copy={siteConfig.email}
-              aria-label="Copy email address"
+              aria-label={`Copy email address, ${siteConfig.email}`}
             >
               <MailIcon />
               <span className="stack-label">
@@ -316,7 +316,7 @@ function ExperienceDialogs() {
     <>
       {experiences.map((x) => (
         <dialog key={x.id} className="detail" id={`d-${x.id}`}>
-          <div className="detail-panel glass panel">
+          <div className="detail-panel glass panel" tabIndex={-1}>
             <div className="detail-top">
               <span className="logo">
                 <img src={x.logo} alt="" />

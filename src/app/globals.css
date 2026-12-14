@@ -3,7 +3,7 @@
    material: heavy blur, low saturation, a thin tint, a hairline top highlight and a soft deep shadow, no bright rim.
    No colour accent: each area has one soft cream solid for its main action, the rest is glass. */
 :root {
-  --bg: #000000; --surface: #161617; --surface-2: #232325;
+  --bg: #000000; --surface-2: #232325;
   --text: #ecebe9; --text-2: #9b9996; --ti: #7f7d7a; --hair: rgba(255, 255, 255, 0.1);
   --accent: #f3efea; --accent-ink: #1d1c1b; --accent-soft: rgba(255, 255, 255, 0.14);
   --solid-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6); --lens-fill: rgba(255, 255, 255, 0.08);
@@ -11,13 +11,12 @@
   --glass-edge: rgba(255, 255, 255, 0.07); --glass-top: rgba(255, 255, 255, 0.09);
   --glass-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5); --glass-shadow-lg: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
   --hero-top: #000000; --hero-fade: 140px;
-  --poster-a: #232325; --poster-b: #161617; --poster-grid: rgba(255, 255, 255, 0.06); --poster-ink: #f5f5f7;
+  --poster-a: #232325; --poster-b: #161617; --poster-grid: rgba(255, 255, 255, 0.06);
   --sd-a: #4a1a14; --sd-b: #22100c; --ct-a: #3a3a3c; --ct-b: #1c1c1e; --sp-a: #1d3d12; --sp-b: #0d1c08;
   --scrim: rgba(0, 0, 0, 0.66); --scrim-center: rgba(0, 0, 0, 0.42); --scrim-start: 30%; --scrim-full: 68%; --mask-a: 52%; --mask-b: 64%; --mask-c: 78%; --mask-d: 90%;
   --font: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
   --font-display: var(--font-inter-tight), "Inter Tight", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1); --ease-out: cubic-bezier(0.33, 1, 0.68, 1); --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
-  --spring: linear(0, 0.28 6.2%, 0.64 13.3%, 0.9 20.6%, 1.04 28.5%, 1.05 35.3%, 1.01 44.6%, 0.995 55%, 1);
   --d-hover: 120ms; --d-state: 200ms; --d-move: 240ms; --d-slow: 480ms;
   --gutter: clamp(24px, 6vw, 64px);
   color-scheme: dark;
@@ -93,7 +92,7 @@ section.container { position: relative; z-index: 1; }
 .copy-hero h1 { margin: 0; font-family: var(--font-name), "DM Serif Display", Georgia, serif; font-style: italic; font-size: clamp(72px, 12vw, 168px); line-height: 1; font-weight: 400; letter-spacing: -0.01em; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; text-shadow: none; }
 .chip { height: 42px; padding: 0 18px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-width: 0; font-size: 14px; font-weight: 500; color: var(--text); transition: transform var(--d-hover) var(--ease); }
-.chip:hover { transform: translateY(-1px) scale(1.02); }
+@media (hover: hover) { .chip:hover { transform: translateY(-1px) scale(1.02); } }
 .chip:active { transform: scale(0.97); }
 .chip svg { width: 14px; height: 14px; flex: none; color: var(--text-2); }
 .chip.solid { background: var(--accent); color: var(--accent-ink); font-weight: 600; box-shadow: var(--solid-shadow); }
@@ -145,10 +144,12 @@ section.container { position: relative; z-index: 1; }
   .exp-row .logo { width: 44px; height: 44px; border-radius: 12px; }
   .exp-title { font-size: 18px; }
   .exp-co { font-size: 14px; }
-  .exp-side { grid-column: 2; grid-row: 2; display: flex; align-items: baseline; gap: 6px; padding: 0; text-align: left; }
+  /* date · place on one line; on narrow phones the place wraps under the date, and the dot, which would then start
+     that line, falls outside the clipped box */
+  .exp-side { grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 0; text-align: left; white-space: normal; overflow: hidden; }
   .exp-side > :first-child { font-size: 13px; }
-  .exp-side > :first-child::after { content: " ·"; color: var(--ti); }
-  .exp-dim { font-size: 13px; }
+  .exp-dim { position: relative; margin-left: -14px; padding-left: 14px; font-size: 13px; white-space: nowrap; }
+  .exp-dim::before { content: "·"; position: absolute; left: 0; width: 14px; text-align: center; color: var(--ti); }
   .exp-chev { grid-column: 3; grid-row: 1 / span 2; }
   .exp-chev svg { width: 16px; height: 16px; }
 }
@@ -167,10 +168,11 @@ dialog.detail { overflow: visible; max-height: none; }
 .detail-body[data-more-above] { --fade-top: 28px; }
 .detail-body[data-more-below] { --fade-bottom: 40px; }
 .detail-panel::after { background: var(--glass-solid); }
+.detail-panel:focus, .detail-panel:focus-visible { outline: none; }
 .detail-top { display: flex; align-items: center; gap: 16px; }
 .detail-top .x { margin-left: auto; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--text-2); box-shadow: inset 0 0 0 1px var(--hair); flex: none; }
 .detail-top .x { transition: transform var(--d-hover) var(--ease); }
-.detail-top .x:hover { transform: scale(1.08); }
+@media (hover: hover) { .detail-top .x:hover { transform: scale(1.08); } }
 .detail-top .x svg { width: 16px; height: 16px; }
 .detail-panel h3 { margin: 0; font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
 .detail-panel .meta { font-size: 15px; font-weight: 500; color: var(--text-2); margin: 4px 0 0; }
@@ -180,10 +182,10 @@ dialog.detail { overflow: visible; max-height: none; }
 
 /* ---------- projects ---------- */
 .card { position: relative; display: flex; flex-direction: column; overflow: clip; transition: transform var(--d-move) var(--ease); }
-.card:hover { transform: translateY(-4px); }
+@media (hover: hover) { .card:hover { transform: translateY(-4px); } }
 .cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 26px 26px 0 0; }
 .poster { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 50%; transition: transform var(--d-slow) var(--ease); background: radial-gradient(90% 70% at 85% 10%, var(--accent-soft), transparent 60%), repeating-linear-gradient(0deg, transparent 0 23px, var(--poster-grid) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, var(--poster-grid) 23px 24px), linear-gradient(150deg, var(--poster-a), var(--poster-b)); }
-.card:hover .poster { transform: scale(1.03); }
+@media (hover: hover) { .card:hover .poster { transform: scale(1.03); } }
 .poster.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
 /* the logo sits centred in the space above the glass action pill (38px tall, 12px from the bottom) */
 .poster.mark { display: grid; place-items: center; padding-bottom: 50px; }
@@ -193,7 +195,7 @@ dialog.detail { overflow: visible; max-height: none; }
 .poster.ct { background: radial-gradient(120% 90% at 50% 30%, var(--ct-a), var(--ct-b)); }
 .actions { position: absolute; left: 12px; bottom: 12px; z-index: 2; height: 38px; padding: 0 4px; display: flex; align-items: center; gap: 2px; }
 .actions a { position: relative; z-index: 1; height: 30px; padding: 0 11px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; font-size: 13px; font-weight: 500; color: var(--text); transition: transform var(--d-hover) var(--ease); }
-.actions a:hover { transform: scale(1.05); }
+@media (hover: hover) { .actions a:hover { transform: scale(1.05); } }
 .actions a:active { transform: scale(0.96); }
 .actions a.demo, .actions a.live { background: var(--accent); color: var(--accent-ink); font-weight: 600; box-shadow: var(--solid-shadow); }
 .card .body { padding: 18px 22px 22px; display: grid; gap: 8px; }
@@ -209,7 +211,7 @@ dialog.detail { overflow: visible; max-height: none; }
 #education { padding-bottom: clamp(64px, 8vh, 96px); }
 .site-foot { position: relative; z-index: 1; background: var(--bg); padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 36px); }
 .site-foot .container > * { max-width: 1032px; }
-.foot-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 /* the last icon's glyph, not its hit area, lines up with the content edge */
 .foot-icons { display: flex; gap: 2px; margin: 0 -11px 0 0; padding: 0; list-style: none; }
 /* the same soft fill as the nav fades in behind the icon under the pointer, and the icon brightens */
@@ -234,8 +236,6 @@ dialog.detail { overflow: visible; max-height: none; }
    they show after 3s. */
 [data-reveal="words"] .w { display: inline-block; }
 html.js [data-reveal]:not(.landed) { opacity: 0; transform: translateY(48px); transition: opacity 650ms var(--ease-reveal) var(--rd, 0ms), transform 850ms var(--ease-reveal) var(--rd, 0ms); }
-html.js [data-reveal="left"]:not(.landed) { transform: translateX(-72px); }
-html.js [data-reveal="right"]:not(.landed) { transform: translateX(72px); }
 html.js [data-reveal="words"]:not(.landed) { opacity: 1; transform: none; }
 html.js [data-reveal="words"]:not(.landed) .w { opacity: 0; transform: translateY(0.6em); transition: opacity 650ms var(--ease-reveal), transform 800ms var(--ease-reveal); transition-delay: calc(var(--rd, 0ms) + var(--wi, 0) * 70ms); }
 html.js [data-reveal].in:not(.landed), html.js [data-reveal].in:not(.landed) .w { opacity: 1; transform: none; }
@@ -247,6 +247,9 @@ html.js [data-reveal="glass"]:not(.landed) .exp-row > *, html.js [data-reveal="g
 html.js [data-reveal="glass"].in:not(.landed) .exp-row > *, html.js [data-reveal="glass"].in:not(.landed) .exp-row::after { opacity: 1; }
 html.js:not([data-enhanced]) [data-reveal], html.js:not([data-enhanced]) [data-reveal] .w { animation: show-anyway 0s 3s forwards; }
 @keyframes show-anyway { to { opacity: 1; transform: none; } }
+/* a piece waiting to rise sits 48px low; at the foot of the page that would make the page longer until it lands (the
+   view then jumps when it does), so the footer clips it */
+.site-foot { overflow: clip; }
 
 /* the hero stays put on load; as the page scrolls it drifts up and the name fades while the photo slowly darkens
    (--hp, 0 to 1 over the hero's height, set on .hero). The links only move: fading them would switch off their glass
@@ -267,7 +270,7 @@ html.js:not([data-enhanced]) [data-reveal], html.js:not([data-enhanced]) [data-r
 @media (prefers-reduced-motion: reduce) { html.js [data-reveal], html.js [data-reveal] .w { opacity: 1; transform: none; } .hero { --hp: 0 !important; } html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: 0ms !important; animation: none !important; } .card:hover .poster, .card:hover, .exp-row:hover { transform: none; } }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1040px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1040px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   :root { --gutter: 24px; }
   .nav { top: calc(env(safe-area-inset-top, 0px) + 12px); height: 42px; max-width: calc(100vw - 20px); }
@@ -278,13 +281,18 @@ html.js:not([data-enhanced]) [data-reveal], html.js:not([data-enhanced]) [data-r
   .chip { flex: 1 1 auto; justify-content: center; }
   .chip-email { flex-basis: 100%; }
   section { padding-bottom: 80px; scroll-margin-top: 72px; }
-  .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
-  .toast { max-width: calc(100vw - 32px); white-space: normal; height: auto; padding: 10px 16px; }
+  .grid2, .grid3 { grid-template-columns: 1fr; }
+  .toast { width: max-content; max-width: calc(100vw - 32px); white-space: normal; height: auto; padding: 10px 16px; }
   .detail-panel { padding: 22px; }
   /* one scale for card meta: dates 13px, subtitles and project descriptions 14px on phones (same as the experience rows) */
   .card h3 .date, .ecard .when { font-size: 13px; }
   .ecard .org, .card p { font-size: 14px; }
   .foot-icons { gap: 0; margin-right: -9px; }
   .soc { width: 36px; height: 36px; }
+}
+/* the row needs about 350px; narrower phones stack the icons above the copyright, the first glyph on the content edge */
+@media (max-width: 359px) {
+  .foot-row { flex-direction: column-reverse; align-items: flex-start; gap: 6px; }
+  .foot-icons { margin: 0 0 0 -9px; }
 }
 @media (max-width: 440px) { .nav a { padding: 0 7px; font-size: 12px; } }
