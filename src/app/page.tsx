@@ -1,20 +1,25 @@
 /* eslint-disable @next/next/no-img-element -- small static logos and covers sized by CSS; next/image would add wrappers the design does not have */
 import type { CSSProperties, ReactNode } from "react";
-import ContactForm from "@/components/ContactForm";
 import Enhancements from "@/components/Enhancements";
 import {
-  ArrowIcon,
   CheckIcon,
+  ChevronIcon,
   CloseIcon,
   ContourMark,
   GitHubIcon,
+  InstagramIcon,
   LinkedInIcon,
   MailIcon,
-  MoonIcon,
   ResumeIcon,
-  SunIcon,
+  XIcon,
 } from "@/components/Icons";
-import { aboutContent, experiences, projects, siteConfig, stack, stackBelts, type Project, type StackItem } from "@/data/portfolio";
+import {
+  education,
+  experiences,
+  projects,
+  siteConfig,
+  type Project,
+} from "@/data/portfolio";
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -34,20 +39,17 @@ function withFigures(text: string): ReactNode[] {
 function Nav() {
   return (
     <header className="nav glass" id="nav">
-      <a className="home" href="#top" data-jump="top">
-        BW
-      </a>
       <div className="items">
-        <span className="lens" aria-hidden="true" />
-        <a href="#experience" data-jump="experience">Experience</a>
-        <a href="#projects" data-jump="projects">Projects</a>
-        <a href="#stack" data-jump="stack">Stack</a>
-        <a href="#contact" data-jump="contact">Contact</a>
+        <a href="#experience" data-jump="experience">
+          Experience
+        </a>
+        <a href="#projects" data-jump="projects">
+          Projects
+        </a>
+        <a href="#education" data-jump="education">
+          Education
+        </a>
       </div>
-      <button className="theme" type="button" data-theme-toggle aria-label="Switch theme">
-        <MoonIcon className="moon" />
-        <SunIcon className="sun" />
-      </button>
     </header>
   );
 }
@@ -57,23 +59,12 @@ function Hero() {
     <section className="hero" aria-labelledby="name">
       <div className="scene" aria-hidden="true">
         <div className="photo night" />
-        <div className="photo day" />
         <div className="tint" />
+        <div className="dim" />
       </div>
       <div className="container">
         <div className="copy-hero">
           <h1 id="name">{siteConfig.name}</h1>
-          <p className="role">{siteConfig.role}</p>
-          <p className="about">{aboutContent.intro}</p>
-          <div className="status">
-            <span className="clock">
-              <span>{siteConfig.location}</span>
-              <span>·</span>
-              <time id="clock" dateTime="">
-                --:--
-              </time>
-            </span>
-          </div>
           <div className="links">
             <a className="chip solid" href={siteConfig.resume} {...external}>
               <ResumeIcon />
@@ -87,7 +78,12 @@ function Hero() {
               <LinkedInIcon />
               LinkedIn
             </a>
-            <button className="chip glass chip-email" type="button" data-copy={siteConfig.email} aria-label="Copy email address">
+            <button
+              className="chip glass chip-email"
+              type="button"
+              data-copy={siteConfig.email}
+              aria-label={`Copy email address, ${siteConfig.email}`}
+            >
               <MailIcon />
               <span className="stack-label">
                 <span className="idle">{siteConfig.email}</span>
@@ -100,42 +96,47 @@ function Hero() {
           </div>
         </div>
       </div>
-      <div className="scroll-hint" aria-hidden="true">
-        <span>Scroll</span>
-        <i />
-      </div>
     </section>
   );
 }
 
 function ExperienceSection() {
   return (
-    <section id="experience" className="container" aria-labelledby="experience-title">
-      <div className="head">
-        <p className="eyebrow">Experience</p>
-        <h2 id="experience-title">Where I&apos;ve worked.</h2>
-      </div>
-      <div className="grid2">
+    <section
+      id="experience"
+      className="container"
+      aria-labelledby="experience-title"
+    >
+      <h2 className="head" id="experience-title" data-reveal="words">
+        <Words text="Experience" />
+      </h2>
+      {/* one glass row per role, the same material as the nav and the hero links; a row opens its detail dialog */}
+      <ul className="exp-list">
         {experiences.map((x) => (
-          <button key={x.id} className="xcard glass panel" type="button" data-detail={`d-${x.id}`}>
-            <div className="top">
+          <li key={x.id} data-reveal="glass">
+            <button
+              type="button"
+              className="exp-row glass"
+              data-detail={`d-${x.id}`}
+            >
               <span className="logo">
                 <img src={x.logo} alt={x.logoAlt} />
               </span>
-              <span className="when">{x.period}</span>
-            </div>
-            <div>
-              <h3>{x.role}</h3>
-              <p className="org">{x.company}</p>
-            </div>
-            <div className="foot">
-              <span className="more">
-                Details <ArrowIcon />
+              <span className="exp-main">
+                <span className="exp-title">{x.role}</span>
+                <span className="exp-co">{x.company}</span>
               </span>
-            </div>
-          </button>
+              <span className="exp-side">
+                <span>{x.period}</span>
+                <span className="exp-dim">{x.location}</span>
+              </span>
+              <span className="exp-chev">
+                <ChevronIcon />
+              </span>
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
@@ -151,7 +152,9 @@ function ProjectCover({ project }: { project: Project }) {
   }
   if (cover.ground !== "contour") {
     return (
-      <div className={`poster mark ${cover.ground === "stickdrift" ? "sd" : "sp"}`}>
+      <div
+        className={`poster mark ${cover.ground === "stickdrift" ? "sd" : "sp"}`}
+      >
         <img src={cover.src} alt={cover.alt} />
       </div>
     );
@@ -165,14 +168,17 @@ function ProjectCover({ project }: { project: Project }) {
 
 function ProjectsSection() {
   return (
-    <section id="projects" className="container" aria-labelledby="projects-title">
-      <div className="head">
-        <p className="eyebrow">Projects</p>
-        <h2 id="projects-title">Things I&apos;ve built.</h2>
-      </div>
+    <section
+      id="projects"
+      className="container"
+      aria-labelledby="projects-title"
+    >
+      <h2 className="head" id="projects-title" data-reveal="words">
+        <Words text="Projects" />
+      </h2>
       <div className="grid3">
         {projects.map((p) => (
-          <article key={p.title} className="card glass panel">
+          <article key={p.title} className="card glass panel" data-reveal="">
             <div className="cover">
               <ProjectCover project={p} />
               <nav className="actions glass" aria-label={`${p.title} links`}>
@@ -201,7 +207,7 @@ function ProjectsSection() {
               <p>{p.description}</p>
               <ul className="tags">
                 {p.tech.map((t) => (
-                  <li key={t.slug} className="tag" data-tag={t.slug}>
+                  <li key={t.slug} className="tag">
                     {t.label}
                   </li>
                 ))}
@@ -214,82 +220,94 @@ function ProjectsSection() {
   );
 }
 
-function StackIcon({ item }: { item: StackItem }) {
-  if (item.icon) {
-    return (
-      <svg className="ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-        <path d={item.icon} />
-      </svg>
-    );
-  }
+function EducationSection() {
   return (
-    <span className="ic mono" aria-hidden="true">
-      {item.mono}
-    </span>
-  );
-}
-
-function StackSection() {
-  return (
-    <section id="stack" className="container" aria-labelledby="stack-title">
-      <div className="head">
-        <p className="eyebrow">Stack</p>
-        <h2 id="stack-title">What I work with.</h2>
-      </div>
-      <ul className="sr-only">
-        {stack.map((c) => (
-          <li key={c.category}>
-            {c.category}: {c.items.map((i) => i.label).join(", ")}
-          </li>
-        ))}
-      </ul>
-      <div className="belts" aria-hidden="true">
-        {stackBelts.map((row, r) => {
-          const pills = row.map((item) => (
-            <li key={item.label} className="pill glass" data-tag={item.slug} style={{ "--brand": item.brand ?? "var(--text)" } as CSSProperties}>
-              <StackIcon item={item} />
-              <span>{item.label}</span>
-            </li>
-          ));
-          // two identical tracks make the loop seamless; screen readers get the list above instead
-          return (
-            <div key={r} className={r ? "belt rev" : "belt"}>
-              <ul className="track">{pills}</ul>
-              <ul className="track" aria-hidden="true">
-                {pills}
-              </ul>
+    <section
+      id="education"
+      className="container"
+      aria-labelledby="education-title"
+    >
+      <h2 className="head" id="education-title" data-reveal="words">
+        <Words text="Education" />
+      </h2>
+      <div className="grid2">
+        {education.map((e) => (
+          <article key={e.id} className="ecard glass panel" data-reveal="">
+            <div className="top">
+              <span className="logo">
+                <img src={e.logo} alt={e.logoAlt} />
+              </span>
+              <span className="when">{e.period}</span>
             </div>
-          );
-        })}
+            <div>
+              <h3>{e.school}</h3>
+              <p className="org">{e.program}</p>
+            </div>
+          </article>
+        ))}
       </div>
-      <p className="belt-cats" aria-hidden="true">
-        {stack.map((c) => c.category).join(" · ")}
-      </p>
     </section>
   );
 }
 
-function ContactSection() {
+/** Splits a line into words so the scroll reveal can raise them one after another. */
+function Words({ text }: { text: string }) {
+  const words = text.split(" ");
   return (
-    <section id="contact" className="container contact" aria-labelledby="contact-title">
-      <div className="say">
-        <div className="say-side">
-          <h2 id="contact-title" className="say-big">
-            Say <span>hello.</span>
-          </h2>
-          <p className="say-meta">
-            <span>{siteConfig.location}</span>
-            <span>·</span>
-            <time id="contact-clock" dateTime="">
-              --:--
-            </time>
+    <>
+      {words.map((w, i) => (
+        <span key={i}>
+          <span className="w" style={{ "--wi": i } as CSSProperties}>
+            {w}
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </span>
+      ))}
+    </>
+  );
+}
+
+const SOCIALS = [
+  { label: "GitHub", href: siteConfig.github, Icon: GitHubIcon },
+  { label: "LinkedIn", href: siteConfig.linkedin, Icon: LinkedInIcon },
+  { label: "X", href: siteConfig.x, Icon: XIcon },
+  { label: "Instagram", href: siteConfig.instagram, Icon: InstagramIcon },
+];
+
+function Footer() {
+  return (
+    <footer className="site-foot" aria-label="Contact">
+      <div className="container">
+        {/* one quiet row: the copyright on the left; on the right five plain icons that brighten under the pointer: the
+            envelope copies the email, the others link out */}
+        {/* rises with the Education section rather than on its own */}
+        <div className="foot-row" data-reveal="" data-reveal-with="#education .head">
+          <p className="fine">
+            © {new Date().getFullYear()} {siteConfig.name}
           </p>
-        </div>
-        <div className="contact-panel glass panel">
-          <ContactForm />
+          <ul className="foot-icons">
+            {/* the envelope copies the address (like the email in the hero); it turns into a tick while "copied" shows */}
+            <li>
+              <button className="soc soc-mail" type="button" data-copy={siteConfig.email} aria-label={`Copy email address, ${siteConfig.email}`} title={siteConfig.email}>
+                <span className="ico idle">
+                  <MailIcon />
+                </span>
+                <span className="ico done">
+                  <CheckIcon />
+                </span>
+              </button>
+            </li>
+            {SOCIALS.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a className="soc" href={href} aria-label={label} title={label} {...external}>
+                  <Icon />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </section>
+    </footer>
   );
 }
 
@@ -298,7 +316,7 @@ function ExperienceDialogs() {
     <>
       {experiences.map((x) => (
         <dialog key={x.id} className="detail" id={`d-${x.id}`}>
-          <div className="detail-panel glass panel">
+          <div className="detail-panel glass panel" tabIndex={-1}>
             <div className="detail-top">
               <span className="logo">
                 <img src={x.logo} alt="" />
@@ -344,9 +362,9 @@ export default function Home() {
         <Hero />
         <ExperienceSection />
         <ProjectsSection />
-        <StackSection />
-        <ContactSection />
+        <EducationSection />
       </main>
+      <Footer />
       <ExperienceDialogs />
       <div className="toast glass" id="toast" role="status" aria-live="polite">
         <CheckIcon />

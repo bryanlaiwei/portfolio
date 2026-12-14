@@ -1,5 +1,5 @@
 # Bryan Wei — Portfolio
 
-A personal portfolio built with Next.js, React, and TypeScript. It includes my experience, projects, technical background, resume, and a quick contact form.
+A personal portfolio built with Next.js, React, and TypeScript. It includes my experience, projects, education, and resume.
 
 **Live site:** [bryanwei.com](https://bryanwei.com)
