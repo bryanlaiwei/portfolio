@@ -9,7 +9,7 @@ const interTight = Inter_Tight({ subsets: ["latin"], weight: ["600", "700"], var
 const dmSerif = DM_Serif_Display({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-name", display: "swap" });
 
 // The description is the grey line under the title in search results (and under the title in link previews).
-const description = "University of Waterloo Computer Science student and software engineer.";
+const description = "University of Waterloo Computer Science student and software developer.";
 
 // The link preview (LinkedIn, iMessage, Slack, X) reads openGraph/twitter. Its image is drawn by
 // src/app/opengraph-image.tsx, which Next.js picks up by file name; metadataBase turns that path into the full https
