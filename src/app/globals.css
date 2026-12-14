@@ -207,7 +207,7 @@ dialog.detail { overflow: visible; max-height: none; }
 /* ---------- footer: one quiet row, the copyright on the left, five icons on the right (the envelope copies the email) ---------- */
 /* a little tighter than the gap between sections, so the page reads as ending here */
 #education { padding-bottom: clamp(64px, 8vh, 96px); }
-.site-foot { scroll-margin-top: 96px; position: relative; z-index: 1; background: var(--bg); padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 36px); }
+.site-foot { position: relative; z-index: 1; background: var(--bg); padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 36px); }
 .site-foot .container > * { max-width: 1032px; }
 .foot-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 /* the last icon's glyph, not its hit area, lines up with the content edge */

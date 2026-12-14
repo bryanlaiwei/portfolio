@@ -49,9 +49,6 @@ function Nav() {
         <a href="#education" data-jump="education">
           Education
         </a>
-        <a href="#connect" data-jump="connect">
-          Connect
-        </a>
       </div>
     </header>
   );
@@ -279,7 +276,7 @@ const SOCIALS = [
 
 function Footer() {
   return (
-    <footer className="site-foot" id="connect" aria-label="Contact">
+    <footer className="site-foot" aria-label="Contact">
       <div className="container">
         {/* one quiet row: the copyright on the left; on the right five plain icons that brighten under the pointer: the
             envelope copies the email, the others link out */}
