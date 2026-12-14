@@ -198,9 +198,14 @@ export default function Enhancements() {
       toastTimer = later(() => toast.classList.remove("on"), 1600);
     };
     const copyText = async (value: string) => {
+      // some browsers leave the clipboard call waiting forever (no answer, no error); after a second the older copy
+      // command takes over, so a tap always gets a "copied" or a fallback message
       try {
-        await navigator.clipboard.writeText(value);
-        return true;
+        const done = await Promise.race([
+          navigator.clipboard.writeText(value).then(() => true),
+          new Promise<boolean>((resolve) => later(() => resolve(false), 1000)),
+        ]);
+        if (done) return true;
       } catch {}
       try {
         const ta = document.createElement("textarea");

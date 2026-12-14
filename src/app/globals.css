@@ -68,7 +68,7 @@ main { position: relative; z-index: 1; background: var(--bg); }
 .container { max-width: calc(1032px + 2 * var(--gutter)); margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
 section { padding-block: 0 112px; scroll-margin-top: 96px; }
 section.container { position: relative; z-index: 1; }
-/* section headings; "Let's connect" shares the style at a larger size */
+/* section headings */
 .head { margin: 0 0 30px; font-family: var(--font-display); font-size: clamp(30px, 3.6vw, 42px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
 
 /* ---------- hero with photo ---------- */
@@ -204,22 +204,24 @@ dialog.detail { overflow: visible; max-height: none; }
 .card p { margin: 0; color: var(--text-2); font-size: 15px; }
 .card .tags { position: relative; z-index: 2; margin-top: 4px; }
 
-/* ---------- footer: "Let's connect" set like every section heading, beside a glass dock of links ---------- */
-.site-foot { scroll-margin-top: 96px; position: relative; z-index: 1; background: var(--bg); padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 40px); }
+/* ---------- footer: one quiet row, the copyright on the left, the email and the four links on the right ---------- */
+/* a little tighter than the gap between sections, so the page reads as ending here */
+#education { padding-bottom: clamp(64px, 8vh, 96px); }
+.site-foot { scroll-margin-top: 96px; position: relative; z-index: 1; background: var(--bg); padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 36px); }
 .site-foot .container > * { max-width: 1032px; }
-.connect-row { display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
-/* same face, weight and tracking as .head, only larger */
-.connect { margin: 0; font-size: clamp(40px, 5vw, 64px); }
-.dock { padding: 6px; border-radius: 999px; }
-.dock-icons { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
-/* the same soft fill as the nav fades in behind the link under the pointer */
-.soc { position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 999px; display: grid; place-items: center; color: var(--text); transition: transform var(--d-hover) var(--ease); }
+.foot-row { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.foot-links { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; }
+.foot-mail { height: 40px; padding: 0 6px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--text-2); transition: color var(--d-hover) linear; }
+.foot-mail svg { width: 15px; height: 15px; }
+.foot-icons { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+/* the same soft fill as the nav fades in behind the icon under the pointer, and the icon brightens */
+.soc { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; color: var(--text-2); transition: color var(--d-hover) linear, transform var(--d-hover) var(--ease); }
 .soc::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--lens-fill); opacity: 0; transition: opacity 220ms var(--ease); }
-@media (hover: hover) { .soc:hover::before { opacity: 1; } }
-.soc:focus-visible::before { opacity: 1; }
+@media (hover: hover) { .soc:hover, .foot-mail:hover { color: var(--text); } .soc:hover::before { opacity: 1; } }
+.soc:focus-visible { color: var(--text); } .soc:focus-visible::before { opacity: 1; }
 .soc:active { transform: scale(0.94); }
-.soc svg { width: 20px; height: 20px; }
-.fine { margin: clamp(40px, 6vh, 64px) 0 0; font-size: 13px; color: var(--ti); }
+.soc svg { width: 18px; height: 18px; }
+.fine { margin: 0; font-size: 13px; color: var(--ti); }
 
 /* ---------- motion: things rise into place as they scroll into view ----------
    Enhancements.tsx adds .in to each [data-reveal] as it enters the screen (staggered when several enter together, via
@@ -279,6 +281,9 @@ html.js:not([data-enhanced]) [data-reveal], html.js:not([data-enhanced]) [data-r
   /* one scale for card meta: dates 13px, subtitles and project descriptions 14px on phones (same as the experience rows) */
   .card h3 .date, .ecard .when { font-size: 13px; }
   .ecard .org, .card p { font-size: 14px; }
-  .connect-row { flex-direction: column; align-items: flex-start; }
+  .foot-row { flex-direction: column-reverse; align-items: flex-start; gap: 12px; }
+  .foot-mail { flex: none; padding: 0; }
+  .foot-links { margin-left: -10px; gap: 0 8px; }
+  .foot-links .foot-mail { margin-left: 10px; }
 }
 @media (max-width: 440px) { .nav a { padding: 0 7px; font-size: 12px; } }

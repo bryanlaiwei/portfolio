@@ -279,15 +279,27 @@ const SOCIALS = [
 
 function Footer() {
   return (
-    <footer className="site-foot" id="connect">
+    <footer className="site-foot" id="connect" aria-label="Contact">
       <div className="container">
-        <div className="connect-row">
-          <h2 className="head connect" data-reveal="words">
-            <Words text="Let's connect" />
-          </h2>
-          {/* the links sit in one glass capsule, the nav's material, like a dock */}
-          <div className="dock glass" data-reveal="">
-            <ul className="dock-icons">
+        {/* one quiet row: the copyright on the left; on the right the email (a tap copies it, like the one in the hero)
+            and the four links, plain icons that brighten under the pointer */}
+        {/* rises with the Education section rather than on its own */}
+        <div className="foot-row" data-reveal="" data-reveal-with="#education .head">
+          <p className="fine">
+            © {new Date().getFullYear()} {siteConfig.name}
+          </p>
+          <div className="foot-links">
+            <button className="chip-email foot-mail" type="button" data-copy={siteConfig.email} aria-label="Copy email address">
+              <MailIcon />
+              <span className="stack-label">
+                <span className="idle">{siteConfig.email}</span>
+                <span className="done">
+                  <CheckIcon />
+                  Copied
+                </span>
+              </span>
+            </button>
+            <ul className="foot-icons">
               {SOCIALS.map(({ label, href, Icon }) => (
                 <li key={label}>
                   <a className="soc" href={href} aria-label={label} title={label} {...external}>
@@ -298,9 +310,6 @@ function Footer() {
             </ul>
           </div>
         </div>
-        <p className="fine" data-reveal="" data-reveal-with=".connect">
-          © {new Date().getFullYear()} {siteConfig.name}
-        </p>
       </div>
     </footer>
   );
