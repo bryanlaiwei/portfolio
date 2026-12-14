@@ -1,61 +1,76 @@
-// The link-preview card (LinkedIn, iMessage, Slack, X). Next.js renders it to a PNG at build time and points every
-// page's og:image / twitter:image at it. It mirrors the dark hero: night photo, side shade and bottom fade, name in the
-// hero's type. Name, role and address come from siteConfig, so the card follows the data.
+// The link-preview card (LinkedIn, iMessage, Slack, X). Next.js renders it at build time and points every page's
+// og:image / twitter:image at it. It is the hero's first screen at 1200x630: the night photo with the same tint and
+// bottom fade, and the name centred in the hero's italic serif. The links and nav are left out, since nothing in a
+// preview can be clicked. The name comes from siteConfig, so the card follows the data.
+// Satori draws a PNG, which a photo makes about 1.3MB (some apps, WhatsApp among them, then skip the preview);
+// it is re-encoded as JPEG, about a fifth of that with no visible change.
 // Note: next/og (Satori) ignores the `inset` shorthand, so layers use top/left with explicit sizes.
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 import { siteConfig } from "@/data/portfolio";
 import { googleFont } from "@/lib/google-font";
 
 export const alt = `${siteConfig.name}, ${siteConfig.role}`;
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
+
+// The hero's photo layer runs 42vh below the first screen (globals.css .scene), so its crop, tint and fade are laid
+// out on that taller box and the card shows its top.
+const SCENE_H = Math.round(size.height * 1.42);
+const layer = { position: "absolute", top: 0, left: 0, width: size.width, height: SCENE_H, display: "flex" } as const;
 
 export default async function OpengraphImage() {
-  const host = new URL(siteConfig.url).host;
   const photo = `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "public/hero-night.jpg"))).toString("base64")}`;
-  const fonts = await Promise.all([
-    googleFont("Inter Tight", 700, siteConfig.name),
-    googleFont("Inter", 500, siteConfig.role + host),
-  ]);
+  const fonts = [await googleFont("DM Serif Display", 400, siteConfig.name, true)];
 
-  // Dark theme tokens from globals.css: --bg #000, --text #f5f5f7, --on-photo-muted, --scrim, --scrim-side.
-  return new ImageResponse(
+  const png = await new ImageResponse(
     (
       <div style={{ position: "relative", display: "flex", width: "100%", height: "100%", background: "#000000" }}>
         <img
           src={photo}
           alt=""
           width={size.width}
-          height={size.height}
-          style={{ position: "absolute", top: 0, left: 0, objectFit: "cover", objectPosition: "center 45%" }}
+          height={SCENE_H}
+          style={{ ...layer, objectFit: "cover", objectPosition: "center 45%" }}
         />
+        {/* .scene .tint: a soft shade behind the name, then the scrim that darkens the lower half */}
         <div
           style={{
-            position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex",
-            backgroundImage:
-              "linear-gradient(90deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 64%), linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.66) 68%, rgba(0,0,0,0.66) 100%)",
+            ...layer,
+            backgroundImage: `radial-gradient(46% 34% at 50% ${size.height / 2}px, rgba(0,0,0,0.42), rgba(0,0,0,0) 100%), linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.66) 68%, rgba(0,0,0,0.66) 100%)`,
           }}
         />
+        {/* .scene's mask fades the photo into the black page; over black that is the same as a rising black wash */}
         <div
           style={{
-            position: "absolute", left: 80, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center",
-            gap: 18, paddingBottom: 110, textShadow: "0 1px 2px rgba(0,0,0,0.2)",
+            ...layer,
+            backgroundImage:
+              "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.15) 64%, rgba(0,0,0,0.5) 78%, rgba(0,0,0,0.82) 90%, #000 100%)",
+          }}
+        />
+        {/* the hero name: 12vw at this width, line height 1, centred on the screen */}
+        <div
+          style={{
+            position: "absolute", top: 0, left: 0, width: size.width, height: size.height, display: "flex",
+            alignItems: "center", justifyContent: "center",
           }}
         >
-          <div style={{ display: "flex", fontFamily: "Inter Tight", fontWeight: 700, fontSize: 132, lineHeight: 0.94, letterSpacing: "-0.05em", color: "#f5f5f7" }}>
+          <div
+            style={{
+              display: "flex", fontFamily: "DM Serif Display", fontStyle: "italic", fontWeight: 400, fontSize: 144,
+              lineHeight: 1, letterSpacing: "-0.01em", color: "#ecebe9", textShadow: "0 1px 2px rgba(0,0,0,0.2)",
+            }}
+          >
             {siteConfig.name}
           </div>
-          <div style={{ display: "flex", fontFamily: "Inter", fontWeight: 500, fontSize: 30, letterSpacing: "-0.015em", color: "rgba(245,245,247,0.78)" }}>
-            {siteConfig.role}
-          </div>
-        </div>
-        <div style={{ position: "absolute", left: 80, bottom: 52, display: "flex", fontFamily: "Inter", fontWeight: 500, fontSize: 22, color: "rgba(245,245,247,0.78)" }}>
-          {host}
         </div>
       </div>
     ),
     { ...size, fonts },
-  );
+  ).arrayBuffer();
+
+  const jpeg = await sharp(Buffer.from(png)).jpeg({ quality: 85, mozjpeg: true }).toBuffer();
+  return new Response(new Uint8Array(jpeg), { headers: { "Content-Type": contentType } });
 }
