@@ -6,30 +6,18 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/data/portfolio";
+import { googleFont } from "@/lib/google-font";
 
 export const alt = `${siteConfig.name}, ${siteConfig.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-
-// next/og needs TTF/OTF data. Google Fonts serves TTF when the request has no browser user agent; `text` trims the
-// file to the glyphs the card uses. next/font already downloads from Google at build time, so this adds no new
-// dependency on the network.
-async function googleFont(family: string, weight: number, text: string) {
-  const css = await (
-    await fetch(`https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@${weight}&text=${encodeURIComponent(text)}`)
-  ).text();
-  const src = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
-  if (!src) throw new Error(`opengraph-image: no TTF for ${family} ${weight}`);
-  return { name: family, data: await (await fetch(src)).arrayBuffer(), weight: weight as 500 | 700, style: "normal" as const };
-}
 
 export default async function OpengraphImage() {
   const host = new URL(siteConfig.url).host;
   const photo = `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "public/hero-night.jpg"))).toString("base64")}`;
   const fonts = await Promise.all([
     googleFont("Inter Tight", 700, siteConfig.name),
-    googleFont("Inter", 500, siteConfig.role),
-    googleFont("Geist Mono", 500, host),
+    googleFont("Inter", 500, siteConfig.role + host),
   ]);
 
   // Dark theme tokens from globals.css: --bg #000, --text #f5f5f7, --on-photo-muted, --scrim, --scrim-side.
@@ -63,7 +51,7 @@ export default async function OpengraphImage() {
             {siteConfig.role}
           </div>
         </div>
-        <div style={{ position: "absolute", left: 80, bottom: 52, display: "flex", fontFamily: "Geist Mono", fontWeight: 500, fontSize: 22, color: "rgba(245,245,247,0.78)" }}>
+        <div style={{ position: "absolute", left: 80, bottom: 52, display: "flex", fontFamily: "Inter", fontWeight: 500, fontSize: 22, color: "rgba(245,245,247,0.78)" }}>
           {host}
         </div>
       </div>

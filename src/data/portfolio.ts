@@ -7,21 +7,38 @@ export const siteConfig = {
   email: "l76wei@uwaterloo.ca",
   github: "https://github.com/bryanlaiwei",
   linkedin: "https://www.linkedin.com/in/bryan-wei-23bb552a9/",
+  x: "https://x.com/bryanlaiwei",
+  instagram: "https://www.instagram.com/bryanlaiwei/",
   resume: "/resume.pdf",
-  location: "Kitchener",
-  timeZone: "America/Toronto",
 };
 
-export const aboutContent = {
-  intro:
-    "I'm an Honours Computer Science Co-op student at the University of Waterloo and a software developer focused on developer tooling, full-stack systems, and AI-powered applications.",
-};
+export type Education = { id: string; school: string; program: string; period: string; logo: string; logoAlt: string };
+
+export const education: Education[] = [
+  {
+    id: "uw",
+    school: "University of Waterloo",
+    program: "Honours Computer Science, Co-op",
+    period: "Sep 2024 – Present",
+    logo: "/logos/uwaterloo.jpg",
+    logoAlt: "University of Waterloo shield",
+  },
+  {
+    id: "irhs",
+    school: "Iroquois Ridge High School",
+    program: "Ontario Secondary School Diploma",
+    period: "Sep 2020 – Jun 2024",
+    logo: "/logos/iroquois-ridge.jpg",
+    logoAlt: "Iroquois Ridge High School logo",
+  },
+];
 
 export type Experience = {
   id: string;
   company: string;
   role: string;
   period: string;
+  location: string;
   /** Figures such as "100+" or "97%" are set in tabular numerals automatically. */
   highlights: string[];
   tech: string[];
@@ -32,22 +49,24 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     id: "wsib",
-    company: "Workplace Safety and Insurance Board",
+    company: "WSIB Innovation Lab",
     role: "Full Stack Developer",
     period: "Sep 2026 – Present",
+    location: "Waterloo",
     highlights: [
       "Engineered a multithreaded synthetic test-data engine that writes schema-configurable datasets to SQL files and Microsoft Fabric tables, cutting 1M-row generation time by 65% (20s → 7s)",
       "Built an indoor wayfinding app helping 3,500+ employees across 8 offices learn their workspaces during RTO, using QR-anchored positioning and Dijkstra routing over multi-floor maps",
     ],
     tech: ["TypeScript", "Node.js", "Multithreading", "Azure", "Microsoft Fabric"],
     logo: "/logos/wsib.jpg",
-    logoAlt: "Workplace Safety and Insurance Board logo",
+    logoAlt: "WSIB logo",
   },
   {
     id: "wrl",
     company: "Waterloo Reality Labs",
     role: "Software Developer",
     period: "Sep 2026 – Present",
+    location: "Waterloo",
     highlights: [
       "Developed a few-shot Siamese network using PyTorch triplet loss that recognizes new hand gestures from only 1–3 reference clips at up to 98% accuracy, deployed via ONNX for in-engine inference in Unity",
       "Designed a gesture intensity scoring module that rates hand-gesture effort on a normalized 0–1 scale from kinematic features (joint velocity, snap, movement time), achieving ≥90% ranking accuracy across effort levels",
@@ -58,9 +77,10 @@ export const experiences: Experience[] = [
   },
   {
     id: "traces",
-    company: "Traces",
+    company: "Traces (acquired by Vercel)",
     role: "Software Developer",
     period: "May 2026 – Aug 2026",
+    location: "Toronto",
     highlights: [
       "Built core features for Traces, a developer platform used by 100+ organizations to capture, share, and continue AI coding-agent sessions across tools and teams",
       "Implemented data ingestion adapters for 14+ coding agents, handling local session discovery, content parsing, and schema normalization across JSONL files, SQLite databases, and cloud-backed session stores",
@@ -77,6 +97,7 @@ export const experiences: Experience[] = [
     company: "Ministry of the Attorney General",
     role: "System Support Officer",
     period: "Sep 2025 – Dec 2025",
+    location: "Toronto",
     highlights: [
       "Supported IT systems for 450+ staff and developed PowerShell automation for post-patch server and virtual machine restart workflows.",
     ],
@@ -97,7 +118,6 @@ export type Project = {
   title: string;
   description: string;
   period: string;
-  /** slug ties a tag to the matching Stack pill for the hover highlight */
   tech: Tag[];
   github: string;
   demo?: string;
