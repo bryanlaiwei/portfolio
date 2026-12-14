@@ -158,9 +158,10 @@ section.container { position: relative; z-index: 1; }
 dialog.detail { border: 0; padding: 0; background: transparent; max-width: min(720px, calc(100vw - 32px)); width: 100%; color: var(--text); margin: auto; }
 dialog.detail::backdrop { background: rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 /* the dialog itself only moves: fading it would make the panel a see-through group whose blur switches off until the
-   fade ends. The glass layer, the contents and the dim behind fade on their own, so the panel is frosted from frame one. */
+   fade ends. The glass layer and the contents fade on their own. The dim behind does not fade: it blurs the page from
+   the first frame, so nothing sharp shows through the panel while it fades in. */
 dialog.detail[open] { animation: pop 260ms var(--ease-out); }
-dialog.detail[open]::backdrop, dialog.detail[open] .detail-panel::after, dialog.detail[open] .detail-panel > * { animation: pop-fade 200ms var(--ease-out); }
+dialog.detail[open] .detail-panel::after, dialog.detail[open] .detail-panel > * { animation: pop-fade 200ms var(--ease-out); }
 @keyframes pop { from { transform: translateY(10px) scale(0.985); } }
 @keyframes pop-fade { from { opacity: 0; } }
 /* a dialog taller than the screen keeps its header and rounded corners; only the body scrolls inside it */
