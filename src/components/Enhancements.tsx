@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 
 /**
- * Wires the static page up: scroll reveal and hero drift, in-page jumps, experience dialogs, copy-email and project
- * card clicks. Everything works on the server-rendered markup, so the page reads fine
+ * Wires the static page up: scroll reveal and hero drift, the nav's current-section mark, in-page jumps, experience
+ * dialogs, copy-email and project card clicks. Everything works on the server-rendered markup, so the page reads fine
  * before this runs. All listeners hang off one AbortController so a remount never doubles them.
  */
 export default function Enhancements() {
@@ -121,6 +121,31 @@ export default function Enhancements() {
       );
       paintHero();
     }
+
+    // ----- nav: the link of the section being read lights up, fading in and out (no sliding pill) -----
+    const spyLinks = $$<HTMLAnchorElement>(".nav a[data-jump]");
+    const spySections = spyLinks.map((a) => document.getElementById(a.dataset.jump ?? ""));
+    let spyFrame = 0;
+    const paintSpy = () => {
+      spyFrame = 0;
+      // a section counts once its top passes the upper third of the screen; at the very bottom the last one wins, since
+      // a short last section can never get its top that far up
+      const line = innerHeight * 0.35;
+      let current = -1;
+      spySections.forEach((s, i) => {
+        if (s && s.getBoundingClientRect().top <= line) current = i;
+      });
+      if (innerHeight + scrollY >= root.scrollHeight - 4) current = spySections.length - 1;
+      spyLinks.forEach((a, i) =>
+        i === current ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"),
+      );
+    };
+    const spy = () => {
+      if (!spyFrame) spyFrame = requestAnimationFrame(paintSpy);
+    };
+    addEventListener("scroll", spy, { passive: true, signal });
+    addEventListener("resize", spy, { signal });
+    paintSpy();
 
     // ----- in-page jumps -----
     document.addEventListener(
@@ -262,6 +287,7 @@ export default function Enhancements() {
       reveal.disconnect();
       gone.disconnect();
       cancelAnimationFrame(heroFrame);
+      cancelAnimationFrame(spyFrame);
       timers.forEach((id) => clearTimeout(id));
     };
   }, []);
