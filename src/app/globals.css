@@ -56,10 +56,10 @@ data { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--text);
 .nav { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 16px); left: 50%; transform: translateX(-50%); z-index: 30; height: 46px; padding: 4px; display: flex; align-items: center; gap: 2px; -webkit-touch-callout: none; }
 .items { position: relative; display: flex; align-items: center; gap: 2px; }
 .nav a { position: relative; z-index: 1; height: 38px; padding: 0 15px; border-radius: 999px; display: inline-flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-2); white-space: nowrap; transition: color var(--d-hover) linear, transform var(--d-hover) var(--ease); }
-/* a soft fill fades in behind the link under the pointer (or keyboard focus); nothing follows the scroll */
+/* a soft fill fades in behind the link under the pointer, under keyboard focus, and behind the section being read */
 .nav a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--lens-fill); opacity: 0; transition: opacity 220ms var(--ease); }
 @media (hover: hover) { .nav a:hover { color: var(--text); } .nav a:hover::before { opacity: 1; } }
-.nav a:focus-visible { color: var(--text); } .nav a:focus-visible::before { opacity: 1; }
+.nav a:focus-visible, .nav a[aria-current] { color: var(--text); } .nav a:focus-visible::before, .nav a[aria-current]::before { opacity: 1; }
 .nav a:active { transform: scale(0.97); }
 
 /* ---------- columns ---------- */
@@ -157,8 +157,13 @@ section.container { position: relative; z-index: 1; }
 /* ---------- detail dialog ---------- */
 dialog.detail { border: 0; padding: 0; background: transparent; max-width: min(720px, calc(100vw - 32px)); width: 100%; color: var(--text); margin: auto; }
 dialog.detail::backdrop { background: rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+/* the dialog itself only moves: fading it would make the panel a see-through group whose blur switches off until the
+   fade ends. The glass layer and the contents fade on their own. The dim behind does not fade: it blurs the page from
+   the first frame, so nothing sharp shows through the panel while it fades in. */
 dialog.detail[open] { animation: pop 260ms var(--ease-out); }
-@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.985); } }
+dialog.detail[open] .detail-panel::after, dialog.detail[open] .detail-panel > * { animation: pop-fade 200ms var(--ease-out); }
+@keyframes pop { from { transform: translateY(10px) scale(0.985); } }
+@keyframes pop-fade { from { opacity: 0; } }
 /* a dialog taller than the screen keeps its header and rounded corners; only the body scrolls inside it */
 dialog.detail { overflow: visible; max-height: none; }
 .detail-panel { padding: 30px; display: grid; gap: 18px; grid-template-rows: auto minmax(0, 1fr); max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
@@ -281,7 +286,10 @@ html.js:not([data-enhanced]) [data-reveal], html.js:not([data-enhanced]) [data-r
   .chip { flex: 1 1 auto; justify-content: center; }
   .chip-email { flex-basis: 100%; }
   section { padding-bottom: 80px; scroll-margin-top: 72px; }
-  .grid2, .grid3 { grid-template-columns: 1fr; }
+  /* minmax(0, ...): a plain 1fr column can't shrink below its cards' minimum width, and in Safari on the Mac a 16:9
+     cover keeps the height it had in a wider window, so after the window is narrowed the column stayed too wide and
+     the cards ran off the right edge */
+  .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); }
   .toast { width: max-content; max-width: calc(100vw - 32px); white-space: normal; height: auto; padding: 10px 16px; }
   .detail-panel { padding: 22px; }
   /* one scale for card meta: dates 13px, subtitles and project descriptions 14px on phones (same as the experience rows) */
