@@ -18,10 +18,7 @@ import {
   experiences,
   projects,
   siteConfig,
-  stack,
-  stackBelts,
   type Project,
-  type StackItem,
 } from "@/data/portfolio";
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -51,9 +48,6 @@ function Nav() {
         </a>
         <a href="#education" data-jump="education">
           Education
-        </a>
-        <a href="#stack" data-jump="stack">
-          Stack
         </a>
         <a href="#connect" data-jump="connect">
           Connect
@@ -259,68 +253,6 @@ function EducationSection() {
   );
 }
 
-function StackIcon({ item }: { item: StackItem }) {
-  if (item.icon) {
-    return (
-      <svg
-        className="ic"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-        fill="currentColor"
-      >
-        <path d={item.icon} />
-      </svg>
-    );
-  }
-  return (
-    <span className="ic mono" aria-hidden="true">
-      {item.mono}
-    </span>
-  );
-}
-
-function StackSection() {
-  return (
-    <section id="stack" className="container" aria-labelledby="stack-title">
-      <h2 className="head" id="stack-title" data-reveal="words">
-        <Words text="Stack" />
-      </h2>
-      <ul className="sr-only">
-        {stack.map((c) => (
-          <li key={c.category}>
-            {c.category}: {c.items.map((i) => i.label).join(", ")}
-          </li>
-        ))}
-      </ul>
-      <div className="belts" aria-hidden="true" data-reveal="">
-        {stackBelts.map((row, r) => {
-          const pills = row.map((item) => (
-            <li
-              key={item.label}
-              className="pill glass"
-              style={
-                { "--brand": item.brand ?? "var(--text)" } as CSSProperties
-              }
-            >
-              <StackIcon item={item} />
-              <span>{item.label}</span>
-            </li>
-          ));
-          // two identical tracks make the loop seamless; screen readers get the list above instead
-          return (
-            <div key={r} className={r ? "belt rev" : "belt"}>
-              <ul className="track">{pills}</ul>
-              <ul className="track" aria-hidden="true">
-                {pills}
-              </ul>
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
 /** Splits a line into words so the scroll reveal can raise them one after another. */
 function Words({ text }: { text: string }) {
   const words = text.split(" ");
@@ -426,7 +358,6 @@ export default function Home() {
         <ExperienceSection />
         <ProjectsSection />
         <EducationSection />
-        <StackSection />
       </main>
       <Footer />
       <ExperienceDialogs />
