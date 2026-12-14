@@ -281,34 +281,33 @@ function Footer() {
   return (
     <footer className="site-foot" id="connect" aria-label="Contact">
       <div className="container">
-        {/* one quiet row: the copyright on the left; on the right the email (a tap copies it, like the one in the hero)
-            and the four links, plain icons that brighten under the pointer */}
+        {/* one quiet row: the copyright on the left; on the right five plain icons that brighten under the pointer: the
+            envelope copies the email, the others link out */}
         {/* rises with the Education section rather than on its own */}
         <div className="foot-row" data-reveal="" data-reveal-with="#education .head">
           <p className="fine">
             © {new Date().getFullYear()} {siteConfig.name}
           </p>
-          <div className="foot-links">
-            <button className="chip-email foot-mail" type="button" data-copy={siteConfig.email} aria-label="Copy email address">
-              <MailIcon />
-              <span className="stack-label">
-                <span className="idle">{siteConfig.email}</span>
-                <span className="done">
-                  <CheckIcon />
-                  Copied
+          <ul className="foot-icons">
+            {/* the envelope copies the address (like the email in the hero); it turns into a tick while "copied" shows */}
+            <li>
+              <button className="soc soc-mail" type="button" data-copy={siteConfig.email} aria-label={`Copy email address, ${siteConfig.email}`} title={siteConfig.email}>
+                <span className="ico idle">
+                  <MailIcon />
                 </span>
-              </span>
-            </button>
-            <ul className="foot-icons">
-              {SOCIALS.map(({ label, href, Icon }) => (
-                <li key={label}>
-                  <a className="soc" href={href} aria-label={label} title={label} {...external}>
-                    <Icon />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+                <span className="ico done">
+                  <CheckIcon />
+                </span>
+              </button>
+            </li>
+            {SOCIALS.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a className="soc" href={href} aria-label={label} title={label} {...external}>
+                  <Icon />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

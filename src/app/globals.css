@@ -204,24 +204,27 @@ dialog.detail { overflow: visible; max-height: none; }
 .card p { margin: 0; color: var(--text-2); font-size: 15px; }
 .card .tags { position: relative; z-index: 2; margin-top: 4px; }
 
-/* ---------- footer: one quiet row, the copyright on the left, the email and the four links on the right ---------- */
+/* ---------- footer: one quiet row, the copyright on the left, five icons on the right (the envelope copies the email) ---------- */
 /* a little tighter than the gap between sections, so the page reads as ending here */
 #education { padding-bottom: clamp(64px, 8vh, 96px); }
 .site-foot { scroll-margin-top: 96px; position: relative; z-index: 1; background: var(--bg); padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 36px); }
 .site-foot .container > * { max-width: 1032px; }
-.foot-row { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
-.foot-links { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; }
-.foot-mail { height: 40px; padding: 0 6px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--text-2); transition: color var(--d-hover) linear; }
-.foot-mail svg { width: 15px; height: 15px; }
-.foot-icons { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.foot-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+/* the last icon's glyph, not its hit area, lines up with the content edge */
+.foot-icons { display: flex; gap: 2px; margin: 0 -11px 0 0; padding: 0; list-style: none; }
 /* the same soft fill as the nav fades in behind the icon under the pointer, and the icon brightens */
 .soc { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; color: var(--text-2); transition: color var(--d-hover) linear, transform var(--d-hover) var(--ease); }
 .soc::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--lens-fill); opacity: 0; transition: opacity 220ms var(--ease); }
-@media (hover: hover) { .soc:hover, .foot-mail:hover { color: var(--text); } .soc:hover::before { opacity: 1; } }
+@media (hover: hover) { .soc:hover { color: var(--text); } .soc:hover::before { opacity: 1; } }
 .soc:focus-visible { color: var(--text); } .soc:focus-visible::before { opacity: 1; }
 .soc:active { transform: scale(0.94); }
 .soc svg { width: 18px; height: 18px; }
-.fine { margin: 0; font-size: 13px; color: var(--ti); }
+.soc-mail .ico { grid-area: 1 / 1; display: grid; transition: opacity var(--d-state) var(--ease-out), transform var(--d-state) var(--ease-out); }
+.soc-mail .done { opacity: 0; transform: scale(0.6); }
+.soc-mail[data-state="copied"] { color: var(--text); }
+.soc-mail[data-state="copied"] .idle { opacity: 0; transform: scale(0.6); }
+.soc-mail[data-state="copied"] .done { opacity: 1; transform: none; }
+.fine { margin: 0; font-size: 13px; color: var(--ti); white-space: nowrap; }
 
 /* ---------- motion: things rise into place as they scroll into view ----------
    Enhancements.tsx adds .in to each [data-reveal] as it enters the screen (staggered when several enter together, via
@@ -281,9 +284,7 @@ html.js:not([data-enhanced]) [data-reveal], html.js:not([data-enhanced]) [data-r
   /* one scale for card meta: dates 13px, subtitles and project descriptions 14px on phones (same as the experience rows) */
   .card h3 .date, .ecard .when { font-size: 13px; }
   .ecard .org, .card p { font-size: 14px; }
-  .foot-row { flex-direction: column-reverse; align-items: flex-start; gap: 12px; }
-  .foot-mail { flex: none; padding: 0; }
-  .foot-links { margin-left: -10px; gap: 0 8px; }
-  .foot-links .foot-mail { margin-left: 10px; }
+  .foot-icons { gap: 0; margin-right: -9px; }
+  .soc { width: 36px; height: 36px; }
 }
 @media (max-width: 440px) { .nav a { padding: 0 7px; font-size: 12px; } }
