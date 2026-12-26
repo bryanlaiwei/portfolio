@@ -100,8 +100,10 @@ section.container { position: relative; z-index: 1; }
 .chip-email .stack-label { display: grid; min-width: 0; }
 .chip-email .stack-label > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: opacity var(--d-state) var(--ease-out), transform var(--d-state) var(--ease-out); }
 .chip-email .stack-label > .idle { gap: 8px; }
-/* centred in the space the longer email holds open, so the button keeps its size */
+/* the word is centred in the space the longer email holds open, so the button keeps its size; the check hangs to its
+   left, its margin cancelling its own 14px and the 6px gap so it does not push the word off centre */
 .chip-email .done { justify-content: center; opacity: 0; transform: translateY(4px); }
+.chip-email .done svg { margin-left: -20px; }
 /* the page's cream selection would vanish on the cream button; a blocked copy selects the email here */
 .chip-email ::selection { background: var(--accent-ink); color: var(--accent); }
 .chip-email[data-state="copied"] .idle { opacity: 0; transform: translateY(-4px); }
