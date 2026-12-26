@@ -71,9 +71,11 @@ function Hero() {
               data-copy={siteConfig.email}
               aria-label={`Copy email address, ${siteConfig.email}`}
             >
-              <MailIcon />
               <span className="stack-label">
-                <span className="idle">{siteConfig.email}</span>
+                <span className="idle">
+                  <MailIcon />
+                  {siteConfig.email}
+                </span>
                 <span className="done">
                   <CheckIcon />
                   Copied
