@@ -88,6 +88,10 @@ function Hero() {
               <LinkedInIcon />
               LinkedIn
             </a>
+            <a className="chip glass" href={siteConfig.x} {...external}>
+              <XIcon />
+              X
+            </a>
           </div>
         </div>
       </div>
