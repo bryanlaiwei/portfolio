@@ -10,7 +10,6 @@ import {
   InstagramIcon,
   LinkedInIcon,
   MailIcon,
-  ResumeIcon,
   XIcon,
 } from "@/components/Icons";
 import {
@@ -66,20 +65,8 @@ function Hero() {
         <div className="copy-hero">
           <h1 id="name">{siteConfig.name}</h1>
           <div className="links">
-            <a className="chip solid" href={siteConfig.resume} {...external}>
-              <ResumeIcon />
-              Resume
-            </a>
-            <a className="chip glass" href={siteConfig.github} {...external}>
-              <GitHubIcon />
-              GitHub
-            </a>
-            <a className="chip glass" href={siteConfig.linkedin} {...external}>
-              <LinkedInIcon />
-              LinkedIn
-            </a>
             <button
-              className="chip glass chip-email"
+              className="chip solid chip-email"
               type="button"
               data-copy={siteConfig.email}
               aria-label={`Copy email address, ${siteConfig.email}`}
@@ -93,6 +80,14 @@ function Hero() {
                 </span>
               </span>
             </button>
+            <a className="chip glass" href={siteConfig.github} {...external}>
+              <GitHubIcon />
+              GitHub
+            </a>
+            <a className="chip glass" href={siteConfig.linkedin} {...external}>
+              <LinkedInIcon />
+              LinkedIn
+            </a>
           </div>
         </div>
       </div>

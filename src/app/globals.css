@@ -100,7 +100,6 @@ section.container { position: relative; z-index: 1; }
 .chip-email .stack-label { display: grid; min-width: 0; }
 .chip-email .stack-label > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: opacity var(--d-state) var(--ease-out), transform var(--d-state) var(--ease-out); }
 .chip-email .done { opacity: 0; transform: translateY(4px); }
-.chip-email .done svg { color: var(--text); }
 .chip-email[data-state="copied"] .idle { opacity: 0; transform: translateY(-4px); }
 .chip-email[data-state="copied"] .done { opacity: 1; transform: none; }
 
