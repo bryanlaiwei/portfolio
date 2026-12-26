@@ -1,7 +1,7 @@
 /* Layout: a full-bleed night photo behind the centred name and links, masked into the plain black page below;
    experience, projects and education sit on a flat ground, then the footer. Dark only. Glass is a matte frosted
    material: heavy blur, low saturation, a thin tint, a hairline top highlight and a soft deep shadow, no bright rim.
-   No colour accent: each area has one soft cream solid for its main action, the rest is glass. */
+   No colour accent: a project's main action is a soft cream solid, the rest is glass. */
 :root {
   --bg: #000000; --surface-2: #232325;
   --text: #ecebe9; --text-2: #9b9996; --ti: #7f7d7a; --hair: rgba(255, 255, 255, 0.1);
@@ -95,8 +95,6 @@ section.container { position: relative; z-index: 1; }
 @media (hover: hover) { .chip:hover { transform: translateY(-1px) scale(1.02); } }
 .chip:active { transform: scale(0.97); }
 .chip svg { width: 14px; height: 14px; flex: none; color: var(--text-2); }
-.chip.solid { background: var(--accent); color: var(--accent-ink); font-weight: 600; box-shadow: var(--solid-shadow); }
-.chip.solid svg { color: var(--accent-ink); }
 .chip-email .stack-label { display: grid; min-width: 0; }
 .chip-email .stack-label > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: opacity var(--d-state) var(--ease-out), transform var(--d-state) var(--ease-out); }
 .chip-email .done { opacity: 0; transform: translateY(4px); }

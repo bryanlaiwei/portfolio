@@ -1,11 +1,11 @@
 // The link-preview card (LinkedIn, iMessage, Slack, X). Next.js renders it at build time and points every page's
 // og:image / twitter:image at it. It is the site's first screen at 1200x630: the night photo with the hero's tint and
-// bottom fade, the glass nav pill, the name in the italic serif and the four links under it, all at the sizes and
+// bottom fade, the glass nav pill, the name in the italic serif and the three links under it, all at the sizes and
 // places the page gives them at that width. Name, email and links come from siteConfig, so the card follows the data.
 //
 // Satori cannot blur what lies behind an element (backdrop-filter), so the card is built in three layers that share
 // one layout: the scene; the scene blurred like the glass (28px, saturate 115%) and kept only inside the glass shapes
-// (a mask render of the same layout); then the glass tint, hairlines, text and the cream Resume chip on top.
+// (a mask render of the same layout); then the glass tint, hairlines and text on top.
 // Satori draws PNG, which a photo makes about 1.3MB (some apps, WhatsApp among them, then skip the preview), so the
 // result is sent as JPEG.
 // Note: next/og (Satori) ignores the `inset` shorthand, so layers use top/left with explicit sizes.
@@ -14,7 +14,7 @@ import { join } from "node:path";
 import type { CSSProperties, ReactNode } from "react";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import { GitHubIcon, LinkedInIcon, MailIcon, ResumeIcon } from "@/components/Icons";
+import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import { siteConfig } from "@/data/portfolio";
 import { googleFont } from "@/lib/google-font";
 
@@ -25,12 +25,9 @@ export const contentType = "image/jpeg";
 // globals.css tokens and values at a 1200x630 viewport
 const TEXT = "#ecebe9";
 const TEXT_2 = "#9b9996";
-const ACCENT = "#f3efea";
-const ACCENT_INK = "#1d1c1b";
 const GLASS_FILL = "rgba(18, 17, 16, 0.3)";
 const GLASS_EDGES = "inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 0 0 1px rgba(255, 255, 255, 0.07)";
 const GLASS_SHADOW = `0 10px 30px -12px rgba(0, 0, 0, 0.5), ${GLASS_EDGES}`;
-const SOLID_SHADOW = "0 8px 24px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6)";
 const NAV = ["Experience", "Projects", "Education"];
 
 // The hero's photo layer runs 42vh below the first screen (.scene), so its crop, tint and fade are laid out on that
@@ -109,15 +106,6 @@ function Card({ layer, photo }: { layer: Layer; photo: string }) {
               {siteConfig.name}
             </div>
             <div style={{ display: "flex", gap: 10 }}>
-              <div
-                style={{
-                  display: "flex", alignItems: "center", borderRadius: 999, ...chip, fontWeight: 600, color: ink(ACCENT_INK),
-                  ...(layer === "ui" ? { background: ACCENT, boxShadow: SOLID_SHADOW } : {}),
-                }}
-              >
-                <ResumeIcon {...icon(ACCENT_INK)} />
-                Resume
-              </div>
               {links.map(({ label, Icon }) => (
                 <Glass key={label} layer={layer} style={chip}>
                   <Icon {...icon(TEXT_2)} />
@@ -137,7 +125,6 @@ export default async function OpengraphImage() {
   const fonts = await Promise.all([
     googleFont("DM Serif Display", 400, siteConfig.name, true),
     googleFont("Inter", 500, NAV.join("") + "GitHubLinkedIn" + siteConfig.email),
-    googleFont("Inter", 600, "Resume"),
   ]);
   const draw = async (layer: Layer) =>
     Buffer.from(await new ImageResponse(<Card layer={layer} photo={photo} />, { ...size, fonts }).arrayBuffer());

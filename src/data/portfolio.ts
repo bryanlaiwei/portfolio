@@ -9,7 +9,6 @@ export const siteConfig = {
   linkedin: "https://www.linkedin.com/in/bryan-wei-23bb552a9/",
   x: "https://x.com/bryanlaiwei",
   instagram: "https://www.instagram.com/bryanlaiwei/",
-  resume: "/resume.pdf",
 };
 
 export type Education = { id: string; school: string; program: string; period: string; logo: string; logoAlt: string };

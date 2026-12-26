@@ -10,7 +10,6 @@ import {
   InstagramIcon,
   LinkedInIcon,
   MailIcon,
-  ResumeIcon,
   XIcon,
 } from "@/components/Icons";
 import {
@@ -66,10 +65,6 @@ function Hero() {
         <div className="copy-hero">
           <h1 id="name">{siteConfig.name}</h1>
           <div className="links">
-            <a className="chip solid" href={siteConfig.resume} {...external}>
-              <ResumeIcon />
-              Resume
-            </a>
             <a className="chip glass" href={siteConfig.github} {...external}>
               <GitHubIcon />
               GitHub
