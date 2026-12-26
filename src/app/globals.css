@@ -282,7 +282,9 @@ html.js:not([data-enhanced]) [data-reveal], html.js:not([data-enhanced]) [data-r
   .hero { padding-top: calc(env(safe-area-inset-top, 0px) + 72px); padding-bottom: 72px; }
   .copy-hero { gap: 36px; }
   .copy-hero h1 { font-size: clamp(64px, 19vw, 88px); }
-  .chip { flex: 1 1 auto; justify-content: center; }
+  /* tight enough that GitHub, LinkedIn and Instagram share one row from 360px up */
+  .links { gap: 8px; }
+  .chip { flex: 1 1 auto; justify-content: center; padding: 0 10px; gap: 6px; }
   .chip-email { flex-basis: 100%; }
   section { padding-bottom: 80px; scroll-margin-top: 72px; }
   /* minmax(0, ...): a plain 1fr column can't shrink below its cards' minimum width, and in Safari on the Mac a 16:9

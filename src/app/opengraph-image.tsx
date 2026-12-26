@@ -1,6 +1,6 @@
 // The link-preview card (LinkedIn, iMessage, Slack, X). Next.js renders it at build time and points every page's
 // og:image / twitter:image at it. It is the site's first screen at 1200x630: the night photo with the hero's tint and
-// bottom fade, the glass nav pill, the name in the italic serif and the three links under it, all at the sizes and
+// bottom fade, the glass nav pill, the name in the italic serif and the four links under it, all at the sizes and
 // places the page gives them at that width. Name, email and links come from siteConfig, so the card follows the data.
 //
 // Satori cannot blur what lies behind an element (backdrop-filter), so the card is built in three layers that share
@@ -14,7 +14,7 @@ import { join } from "node:path";
 import type { CSSProperties, ReactNode } from "react";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
+import { GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import { siteConfig } from "@/data/portfolio";
 import { googleFont } from "@/lib/google-font";
 
@@ -56,6 +56,7 @@ function Card({ layer, photo }: { layer: Layer; photo: string }) {
   const links = [
     { label: "GitHub", Icon: GitHubIcon },
     { label: "LinkedIn", Icon: LinkedInIcon },
+    { label: "Instagram", Icon: InstagramIcon },
   ];
 
   return (
@@ -135,7 +136,7 @@ export default async function OpengraphImage() {
   const photo = `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "public/hero-night.jpg"))).toString("base64")}`;
   const fonts = await Promise.all([
     googleFont("DM Serif Display", 400, siteConfig.name, true),
-    googleFont("Inter", 500, NAV.join("") + "GitHubLinkedIn"),
+    googleFont("Inter", 500, NAV.join("") + "GitHubLinkedInInstagram"),
     googleFont("Inter", 600, siteConfig.email),
   ]);
   const draw = async (layer: Layer) =>
