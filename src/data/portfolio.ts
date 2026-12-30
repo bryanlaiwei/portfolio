@@ -131,7 +131,6 @@ export const projects: Project[] = [
     period: "Nov 2026",
     tech: [{ label: "TypeScript", slug: "typescript" }, { label: "React", slug: "react" }, { label: "Next.js", slug: "nextjs" }, { label: "PostgreSQL", slug: "postgresql" }, { label: "Supabase", slug: "supabase" }, { label: "Claude API", slug: "claude-api" }, { label: "ElevenLabs", slug: "elevenlabs" }],
     github: "https://github.com/bryanlaiwei/Suspeeches",
-    live: "https://suspeeches.vercel.app",
     cover: { kind: "mark", ground: "suspeeches", src: "/projects/suspeeches-mark.svg", alt: "Suspeeches logo" },
   },
   {
