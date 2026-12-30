@@ -116,7 +116,6 @@ export type ProjectCover =
 export type Project = {
   title: string;
   description: string;
-  period: string;
   tech: Tag[];
   github: string;
   demo?: string;
@@ -126,17 +125,8 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Suspeeches",
-    description: "Fake it till you make it, out loud! Join conversations where AI characters can smell a larp from a mile away.",
-    period: "Nov 2026",
-    tech: [{ label: "TypeScript", slug: "typescript" }, { label: "React", slug: "react" }, { label: "Next.js", slug: "nextjs" }, { label: "PostgreSQL", slug: "postgresql" }, { label: "Supabase", slug: "supabase" }, { label: "Claude API", slug: "claude-api" }, { label: "ElevenLabs", slug: "elevenlabs" }],
-    github: "https://github.com/bryanlaiwei/Suspeeches",
-    cover: { kind: "mark", ground: "suspeeches", src: "/projects/suspeeches-mark.svg", alt: "Suspeeches logo" },
-  },
-  {
     title: "StickDrift",
     description: "Short, simple controller games designed for seniors that use an ML model to flag early signs of movement disorders.",
-    period: "Oct 2026",
     tech: [{ label: "Python", slug: "python" }, { label: "PyTorch", slug: "pytorch" }, { label: "FastAPI", slug: "fastapi" }, { label: "PostgreSQL", slug: "postgresql" }, { label: "Gemini API", slug: "gemini-api" }, { label: "React", slug: "react" }, { label: "TypeScript", slug: "typescript" }, { label: "Three.js", slug: "threejs" }],
     github: "https://github.com/bryanlaiwei/StickDrift",
     demo: "https://www.youtube.com/watch?v=d01z2tL992U",
@@ -145,16 +135,21 @@ export const projects: Project[] = [
   {
     title: "Contour",
     description: "A live map of your project, built automatically from GitHub activities and local coding-agent sessions created by you and your team.",
-    period: "Sep 2026",
     tech: [{ label: "TypeScript", slug: "typescript" }, { label: "React", slug: "react" }, { label: "React Flow", slug: "react-flow" }, { label: "Node.js", slug: "node" }, { label: "Express", slug: "express" }, { label: "PostgreSQL", slug: "postgresql" }, { label: "Supabase", slug: "supabase" }, { label: "OpenAI API", slug: "openai-api" }, { label: "Swift", slug: "swift" }],
     github: "https://github.com/bryanlaiwei/Contour",
     live: "https://contourmaps.vercel.app/",
     cover: { kind: "mark", ground: "contour" },
   },
   {
+    title: "Suspeeches",
+    description: "Fake it till you make it, out loud! Join conversations where AI characters can smell a larp from a mile away.",
+    tech: [{ label: "TypeScript", slug: "typescript" }, { label: "React", slug: "react" }, { label: "Next.js", slug: "nextjs" }, { label: "PostgreSQL", slug: "postgresql" }, { label: "Supabase", slug: "supabase" }, { label: "Claude API", slug: "claude-api" }, { label: "ElevenLabs", slug: "elevenlabs" }],
+    github: "https://github.com/bryanlaiwei/Suspeeches",
+    cover: { kind: "mark", ground: "suspeeches", src: "/projects/suspeeches-mark.svg", alt: "Suspeeches logo" },
+  },
+  {
     title: "Codexpert",
     description: "A simple CLI coding agent.",
-    period: "Feb 2026",
     tech: [{ label: "Python", slug: "python" }, { label: "Gemini API", slug: "gemini-api" }, { label: "ReAct", slug: "react-pattern" }, { label: "uv", slug: "uv" }],
     github: "https://github.com/bryanlaiwei/Codexpert",
     demo: "https://youtu.be/jw9gZJm2pUA",
@@ -163,7 +158,6 @@ export const projects: Project[] = [
   {
     title: "ThreadSpace",
     description: "A mobile discussion forum.",
-    period: "Dec 2025",
     tech: [{ label: "React Native", slug: "react-native" }, { label: "TypeScript", slug: "typescript" }, { label: "Java", slug: "java" }, { label: "Spring Boot", slug: "spring-boot" }, { label: "JPA", slug: "jpa" }, { label: "MySQL", slug: "mysql" }, { label: "JWT", slug: "jwt" }],
     github: "https://github.com/bryanlaiwei/ThreadSpace",
     demo: "https://www.youtube.com/watch?v=PqXFl3_fb9E",
@@ -172,7 +166,6 @@ export const projects: Project[] = [
   {
     title: "ProRead",
     description: "An e-book platform with a built-in reader.",
-    period: "Nov 2025",
     tech: [{ label: "React", slug: "react" }, { label: "TypeScript", slug: "typescript" }, { label: "Node.js", slug: "node" }, { label: "Express", slug: "express" }, { label: "MongoDB", slug: "mongodb" }, { label: "AWS S3", slug: "aws" }],
     github: "https://github.com/bryanlaiwei/ProRead",
     demo: "https://youtu.be/DiTQP_93D-Q",

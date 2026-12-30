@@ -199,7 +199,6 @@ function ProjectsSection() {
                 <a href={p.github} {...external}>
                   {p.title}
                 </a>
-                <span className="date">{p.period}</span>
               </h3>
               <p>{p.description}</p>
               <ul className="tags">
